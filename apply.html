@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Portal | Black Empowerment</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #000000;
+    --bg-surface: #111111;
+    --bg-input: #1A1A1A;
+    --primary-yellow: #FFD700;
+    --yellow-dim: rgba(255, 215, 0, 0.06);
+    --text-primary: #FFFFFF;
+    --text-muted: #A3A3A3;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 215, 0, 0.3);
+    --radius-lg: 14px;
+    --radius-md: 8px;
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 40px 20px;
+    line-height: 1.5;
+}
+
+.wrapper {
+    max-width: 940px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary-yellow);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* INFORMATION BOARD STYLING */
+.info-panel {
+    background: var(--bg-surface);
+    border-left: 4px solid var(--primary-yellow);
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 40px;
+}
+
+.info-panel h3 {
+    color: var(--primary-yellow);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-panel p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.info-panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* FORM LAYOUT AND WRAPPERS */
+form {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+}
+
+.section-container {
+    margin-bottom: 35px;
+    padding-bottom: 15px;
+}
+
+.section-title {
+    color: var(--primary-yellow);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+
+input[readonly] {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--primary-yellow);
+    border-color: var(--border-color);
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    cursor: not-allowed;
+}
+
+/* CHOICE GRID SYSTEM */
+.choices-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.choice-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    padding: 24px 20px;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.choice-box:hover {
+    border-color: var(--border-hover);
+    background: var(--yellow-dim);
+}
+
+.choice-box h3 {
+    font-size: 1rem;
+    color: var(--primary-yellow);
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 6px;
+}
+
+.choice-box .field-group {
+    margin-bottom: 12px;
+}
+
+.choice-box .field-group:last-child {
+    margin-bottom: 0;
+}
+
+/* PRIMARY ACTION */
+button {
+    background: var(--primary-yellow);
+    color: #000000;
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+}
+
+button:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* RECEIPT MODAL SCREEN BOX */
+.receipt-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.receipt-content {
+    background: #ffffff;
+    color: #000000;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 12px;
+    border: 4px double #FFD700;
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.receipt-logo {
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.receipt-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.receipt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.receipt-section-title {
+    grid-column: span 2;
+    background: #f4f4f4;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    border-left: 4px solid #FFD700;
+    margin-top: 10px;
+}
+
+.receipt-item {
+    font-size: 0.95rem;
+}
+
+.receipt-item b {
+    color: #444444;
+}
+
+.receipt-choices {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.receipt-choice-row {
+    border: 1px dashed #cccccc;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.receipt-actions {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    display: flex;
+    gap: 15px;
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media(max-width: 900px){
+    .choices-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px){
+    .row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    form {
+        padding: 24px 16px;
+    }
+    .receipt-grid {
+        grid-template-columns: 1fr;
+    }
+    .receipt-section-title {
+        grid-column: span 1;
+    }
+    .receipt-choices {
+        grid-column: span 1;
+    }
+    .receipt-content {
+        padding: 20px;
+    }
+}
+
+/* PRINT CONTROLS */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .receipt-modal, .receipt-content, .receipt-content * {
+        visibility: visible;
+    }
+    .receipt-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 0;
+    }
+    .receipt-content {
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+    .receipt-actions {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="portalMainContent">
+
+    <h2><i class="fa-solid fa-graduation-cap"></i> Black Empowerment Application Portal</h2>
+
+    <div class="info-panel">
+        <h3><i class="fa-solid fa-circle-info"></i> How To Apply Instructions</h3>
+        <p>Please fill out this simple application form carefully with your correct information.</p>
+        <p>Once submitted, our admissions team will review your data and send tracking updates directly via Email or WhatsApp.</p>
+        <p style="font-weight: 600; color: var(--primary-yellow); margin-top: 16px;">⚠️ Important Notice About Documents:</p>
+        <p>To ensure faster file verification, your supporting documents (ID copy, school results, etc.) will be requested <b>right after your application processing fee has been paid</b>.</p>
+    </div>
+
+    <form id="appForm">
+
+        <div class="section-container">
+            <div class="section-title">Application Reference</div>
+            <div class="field-group" style="max-width: 300px;">
+                <label for="appId">Your Application ID Number</label>
+                <input type="text" id="appId" readonly>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">Your Personal Details</div>
+            <div class="row">
+                <div class="field-group">
+                    <label for="name">First Name(s)</label>
+                    <input type="text" id="name" placeholder="Enter your full first names">
+                </div>
+                <div class="field-group">
+                    <label for="surname">Surname</label>
+                    <input type="text" id="surname" placeholder="Enter your family surname">
+                </div>
+            </div>
+            <div class="row">
+                <div class="field-group">
+                    <label for="idNumber">ID or Passport Number</label>
+                    <input type="text" id="idNumber" placeholder="South African ID or valid Passport">
+                </div>
+                <div class="field-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="field-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                </div>
+                <div class="field-group">
+                    <label for="phone">Cellphone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your mobile number">
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="address">Home Address</label>
+                <input type="text" id="address" placeholder="Street number, area name, town/city, code">
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">Your High School History</div>
+            <div class="row">
+                <div class="field-group">
+                    <label for="grade">Highest School Grade Passed</label>
+                    <select id="grade">
+                        <option>Grade 9</option>
+                        <option>Grade 10</option>
+                        <option>Grade 11</option>
+                        <option>Grade 12 / Matric Certificate</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label for="school">Last High School Attended</label>
+                    <input type="text" id="school" placeholder="Enter the official name of the school">
+                </div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">Next of Kin (Emergency Contact)</div>
+            <div class="row">
+                <div class="field-group">
+                    <label for="kinName">Contact Person Full Name</label>
+                    <input type="text" id="kinName" placeholder="Name and Surname">
+                </div>
+                <div class="field-group">
+                    <label for="relation">Relationship to You</label>
+                    <input type="text" id="relation" placeholder="e.g. Parent, Sibling, Guardian">
+                </div>
+            </div>
+            <div class="field-group" style="max-width: 500px;">
+                <label for="kinPhone">Emergency Cellphone Number</label>
+                <input type="tel" id="kinPhone" placeholder="Enter their mobile number">
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">Your Top 3 Course Choices</div>
+            
+            <div class="choices-container">
+                <div class="choice-box">
+                    <h3>Choice 1</h3>
+                    <div class="field-group">
+                        <label>Institution Type</label>
+                        <select id="type1"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Name of Institution</label>
+                        <select id="inst1"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Faculty Department</label>
+                        <select id="fac1"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Choose Course</label>
+                        <select id="course1"></select>
+                    </div>
+                </div>
+
+                <div class="choice-box">
+                    <h3>Choice 2</h3>
+                    <div class="field-group">
+                        <label>Institution Type</label>
+                        <select id="type2"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Name of Institution</label>
+                        <select id="inst2"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Faculty Department</label>
+                        <select id="fac2"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Choose Course</label>
+                        <select id="course2"></select>
+                    </div>
+                </div>
+
+                <div class="choice-box">
+                    <h3>Choice 3</h3>
+                    <div class="field-group">
+                        <label>Institution Type</label>
+                        <select id="type3"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Name of Institution</label>
+                        <select id="inst3"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Faculty Department</label>
+                        <select id="fac2_3" style="display:none;"></select>
+                        <select id="fac3"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>Choose Course</label>
+                        <select id="course3"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" onclick="submitApp()">
+            <i class="fa fa-paper-plane"></i> Submit Application Form
+        </button>
+
+    </form>
+</div>
+
+<div id="receiptModal" class="receipt-modal">
+    <div class="receipt-actions">
+        <button type="button" onclick="window.print()" style="background: #FFD700; color: #000;"><i class="fa fa-print"></i> Print or Save as PDF</button>
+        <button type="button" onclick="closeReceipt()" class="btn-secondary" style="background:#333; color:#fff;"><i class="fa fa-refresh"></i> New Application</button>
+    </div>
+
+    <div class="receipt-content" id="printReceiptArea">
+        <div class="receipt-header">
+            <img src="empower.png" alt="Black Empowerment Logo" class="receipt-logo" onerror="this.style.display='none';">
+            <div class="receipt-title">Official Proof of Application</div>
+            <p style="font-size:0.9rem; color:#555; margin-top:5px;">Black Empowerment Training and Registry Network</p>
+        </div>
+
+        <div class="receipt-grid">
+            <div class="receipt-section-title">System Tracking Identifiers</div>
+            <div class="receipt-item"><b>Application ID:</b> <span id="r-appId" style="font-weight:700; color:#d4af37;"></span></div>
+            <div class="receipt-item"><b>Submission Date:</b> <span id="r-date"></span></div>
+            <div class="receipt-item"><b>Current Status:</b> <span style="background:#f0f0f0; padding:2px 8px; border-radius:4px; font-size:0.85rem; font-weight:bold;">PENDING</span></div>
+
+            <div class="receipt-section-title">Applicant Identity Details</div>
+            <div class="receipt-item"><b>Full Name:</b> <span id="r-name"></span></div>
+            <div class="receipt-item"><b>ID Number:</b> <span id="r-id"></span></div>
+            <div class="receipt-item"><b>Gender:</b> <span id="r-gender"></span></div>
+            <div class="receipt-item"><b>Cellphone:</b> <span id="r-phone"></span></div>
+            <div class="receipt-item"><b>Email Address:</b> <span id="r-email"></span></div>
+            <div class="receipt-item"><b>Physical Address:</b> <span id="r-address"></span></div>
+
+            <div class="receipt-section-title">School Background Info</div>
+            <div class="receipt-item"><b>Highest Grade:</b> <span id="r-grade"></span></div>
+            <div class="receipt-item"><b>School Name:</b> <span id="r-school"></span></div>
+
+            <div class="receipt-section-title">Emergency Contact Details</div>
+            <div class="receipt-item"><b>Kin Representative:</b> <span id="r-kinName"></span></div>
+            <div class="receipt-item"><b>Kin Relationship:</b> <span id="r-kinRelation"></span></div>
+            <div class="receipt-item"><b>Kin Phone Number:</b> <span id="r-kinPhone"></span></div>
+
+            <div class="receipt-section-title">Selected Higher Education Priorities</div>
+            <div class="receipt-choices">
+                <div class="receipt-choice-row"><b>First Priority Preference:</b> <div id="r-c1" style="font-size:0.9rem; margin-top:2px;"></div></div>
+                <div class="receipt-choice-row"><b>Second Priority Preference:</b> <div id="r-c2" style="font-size:0.9rem; margin-top:2px;"></div></div>
+                <div class="receipt-choice-row"><b>Third Priority Preference:</b> <div id="r-c3" style="font-size:0.9rem; margin-top:2px;"></div></div>
+            </div>
+        </div>
+
+        <div style="margin-top:35px; border-top:1px dashed #000; padding-top:15px; text-align:center; font-size:0.8rem; color:#666;">
+            <p>Thank you for submitting your application to the Black Empowerment Network.</p>
+            <p>Keep this receipt safely as evidence of your registration request.</p>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBM3DjvJkL0Z4bU_GSdo1Li8yoGbF42rOU",
+  authDomain: "blackempowerment-17345.firebaseapp.com",
+  databaseURL: "https://blackempowerment-17345-default-rtdb.firebaseio.com",
+  projectId: "blackempowerment-17345",
+  storageBucket: "blackempowerment-17345.appspot.com",
+  messagingSenderId: "511479419424",
+  appId: "1:511479419424:web:960eed84c6bb2c24c9a245"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// RANDOMIZED RUN ID ENGINE
+let appId = "2620-" + Math.floor(100000 + Math.random()*900000);
+document.getElementById("appId").value = appId;
+
+// TOTAL COMPREHENSIVE SOUTH AFRICAN PUBLIC HIGHER LEARNING DEPLOYMENT LAYERS
+const universities = [
+    "Cape Peninsula University of Technology",
+    "Central University of Technology",
+    "Durban University of Technology",
+    "Mangosuthu University of Technology",
+    "Nelson Mandela University",
+    "North-West University",
+    "Rhodes University",
+    "Sefako Makgatho Health Sciences University",
+    "Sol Plaatje University",
+    "Tshwane University of Technology",
+    "University of Cape Town",
+    "University of Fort Hare",
+    "University of Johannesburg",
+    "University of KwaZulu-Natal",
+    "University of Limpopo",
+    "University of Mpumalanga",
+    "University of Pretoria",
+    "University of South Africa (UNISA)",
+    "University of the Free State",
+    "University of the Venda",
+    "University of the Western Cape",
+    "University of the Witwatersrand",
+    "University of Zululand",
+    "Vaal University of Technology",
+    "Walter Sisulu University"
+];
+
+const colleges = [
+    "Buffalo City TVET College",
+    "Central Johannesburg TVET College",
+    "Coastal KZN TVET College",
+    "College of Cape Town",
+    "Eastcape Midlands TVET College",
+    "Ehlanzeni TVET College",
+    "Ekurhuleni East TVET College",
+    "Ekurhuleni West TVET College",
+    "Elangeni TVET College",
+    "Esayidi TVET College",
+    "Flavius Mareka TVET College",
+    "False Bay TVET College",
+    "Gert Sibande TVET College",
+    "Goldfields TVET College",
+    "Ikhala TVET College",
+    "Ingwe TVET College",
+    "King Hintsa TVET College",
+    "King Sabata Dalindyebo TVET College",
+    "Lephalale TVET College",
+    "Letaba TVET College",
+    "Lovedale TVET College",
+    "Majuba TVET College",
+    "Maluti TVET College",
+    "Mopani South East TVET College",
+    "Mthashana TVET College",
+    "Nkangala TVET College",
+    "Northern Cape Rural TVET College",
+    "Northern Cape Urban TVET College",
+    "Northlink TVET College",
+    "Orbit TVET College",
+    "Port Elizabeth TVET College",
+    "Sedibeng TVET College",
+    "Sekhukhune TVET College",
+    "South Cape TVET College",
+    "South West Gauteng TVET College",
+    "Taletso TVET College",
+    "Tshwane North TVET College",
+    "Tshwane South TVET College",
+    "Umfolozi TVET College",
+    "Umgungundlovu TVET College",
+    "Vhembe TVET College",
+    "Vuselela TVET College",
+    "Waterberg TVET College",
+    "West Coast TVET College",
+    "Western TVET College"
+];
+
+const faculties = {
+    "Engineering & Built Environment": [
+        "National Diploma: Civil Engineering",
+        "National Diploma: Electrical Engineering",
+        "National Diploma: Mechanical Engineering",
+        "National Diploma: Chemical Engineering",
+        "Bachelor of Science: Civil Engineering",
+        "Bachelor of Science: Mechanical Engineering",
+        "Bachelor of Science: Electrical Engineering",
+        "N4 - N6 Certificate: Engineering Studies"
+    ],
+    "Business, Management & Economics": [
+        "Bachelor of Commerce: Accounting",
+        "Bachelor of Commerce: Financial Management",
+        "Bachelor of Commerce: Economics",
+        "National Diploma: Marketing Management",
+        "National Diploma: Human Resource Management",
+        "National Diploma: Business Management",
+        "N4 - N6 Certificate: Business Studies",
+        "National Diploma: Public Management"
+    ],
+    "Science & Computing Technologies": [
+        "Bachelor of Science: Computer Science",
+        "Bachelor of Science: Information Technology",
+        "Bachelor of Science: Data Science",
+        "Bachelor of Science: Physics & Mathematics",
+        "National Diploma: Information Technology",
+        "Advanced Diploma: Software Development"
+    ],
+    "Health & Medical Sciences": [
+        "Bachelor of Nursing Science",
+        "Bachelor of Pharmacy",
+        "National Diploma: Environmental Health",
+        "Bachelor of Medicine & Bachelor of Surgery (MBChB)",
+        "National Diploma: Emergency Medical Care"
+    ],
+    "Education & Social Development": [
+        "Bachelor of Education: Foundation Phase",
+        "Bachelor of Education: Intermediate Phase",
+        "Bachelor of Education: Senior Phase & FET",
+        "National Diploma: Early Childhood Development",
+        "Bachelor of Arts: Psychology"
+    ],
+    "Humanities & Creative Arts": [
+        "Bachelor of Arts: Media Studies",
+        "National Diploma: Graphic Design",
+        "Bachelor of Laws (LLB)",
+        "National Diploma: Journalism",
+        "National Diploma: Hospitality & Catering Services"
+    ]
+};
+
+const get = id => document.getElementById(id);
+
+function setup(n){
+    let type = get("type" + n);
+    let inst = get("inst" + n);
+    let fac = get("fac" + n);
+    let course = get("course" + n);
+
+    type.innerHTML = `
+        <option value="university">Public University</option>
+        <option value="college">Public TVET College</option>`;
+
+    function loadInst(){
+        inst.innerHTML = "";
+        let list = type.value === "university" ? universities : colleges;
+        list.forEach(i => inst.innerHTML += `<option value="${i}">${i}</option>`);
+    }
+
+    function loadFac(){
+        fac.innerHTML = "";
+        Object.keys(faculties).forEach(f => fac.innerHTML += `<option value="${f}">${f}</option>`);
+    }
+
+    function loadCourse(){
+        course.innerHTML = "";
+        faculties[fac.value].forEach(c => course.innerHTML += `<option value="${c}">${c}</option>`);
+    }
+
+    type.onchange = loadInst;
+    fac.onchange = loadCourse;
+
+    loadInst();
+    loadFac();
+    loadCourse();
+}
+
+// EXECUTE ACTIVE LISTENERS FOR ALL INSTANCES
+setup(1);
+setup(2);
+setup(3);
+
+// CLOSES THE PRINT PREVIEW DIALOG SCREEN
+window.closeReceipt = function() {
+    get("receiptModal").style.display = "none";
+    get("portalMainContent").style.display = "block";
+};
+
+// DATA TRANSMISSION CONSOLE LOOP
+window.submitApp = function() {
+    const appDataId = appId;
+    const nameVal = get("name").value;
+    const surnameVal = get("surname").value;
+    const idVal = get("idNumber").value;
+    const genderVal = get("gender").value;
+    const emailVal = get("email").value;
+    const phoneVal = get("phone").value;
+    const addressVal = get("address").value;
+    
+    const gradeVal = get("grade").value;
+    const schoolVal = get("school").value;
+    
+    const kinNameVal = get("kinName").value;
+    const kinRelationVal = get("relation").value;
+    const kinPhoneVal = get("kinPhone").value;
+    
+    const choice1Text = get("course1").value + " at " + get("inst1").value;
+    const choice2Text = get("course2").value + " at " + get("inst2").value;
+    const choice3Text = get("course3").value + " at " + get("inst3").value;
+
+    const data = {
+        applicationId: appDataId,
+        personal: {
+            name: nameVal,
+            surname: surnameVal,
+            idNumber: idVal,
+            gender: genderVal,
+            email: emailVal,
+            phone: phoneVal,
+            address: addressVal
+        },
+        education: {
+            grade: gradeVal,
+            school: schoolVal
+        },
+        nextOfKin: {
+            name: kinNameVal,
+            relation: kinRelationVal,
+            phone: kinPhoneVal
+        },
+        choices: [
+            {
+                type: get("type1").value,
+                institution: get("inst1").value,
+                faculty: get("fac1").value,
+                course: get("course1").value
+            },
+            {
+                type: get("type2").value,
+                institution: get("inst2").value,
+                faculty: get("fac2").value,
+                course: get("course2").value
+            },
+            {
+                type: get("type3").value,
+                institution: get("inst3").value,
+                faculty: get("fac3").value,
+                course: get("course3").value
+            }
+        ],
+        status: "pending",
+        createdAt: new Date().toISOString()
+    };
+
+    set(ref(db, "applications/" + appDataId), data)
+    .then(() => {
+        // MAP SUBMITTED INFORMATION INTO PRINT LAYOUT NODES
+        get("r-appId").innerText = appDataId;
+        get("r-date").innerText = new Date().toLocaleDateString('en-ZA', { year: 'numeric', month: 'long', day: 'numeric' });
+        get("r-name").innerText = nameVal + " " + surnameVal;
+        get("r-id").innerText = idVal;
+        get("r-gender").innerText = genderVal;
+        get("r-phone").innerText = phoneVal;
+        get("r-email").innerText = emailVal;
+        get("r-address").innerText = addressVal;
+        get("r-grade").innerText = gradeVal;
+        get("r-school").innerText = schoolVal;
+        get("r-kinName").innerText = kinNameVal;
+        get("r-kinRelation").innerText = kinRelationVal;
+        get("r-kinPhone").innerText = kinPhoneVal;
+        get("r-c1").innerText = choice1Text;
+        get("r-c2").innerText = choice2Text;
+        get("r-c3").innerText = choice3Text;
+
+        // SHOW RECEIPT WINDOW MODAL
+        get("portalMainContent").style.display = "none";
+        get("receiptModal").style.display = "block";
+
+        // RESET FORM WORKSPACE FIELDS
+        document.getElementById("appForm").reset();
+        
+        // REGENERATE SECURE CODE TOKEN FOR NEXT ENTRY RUN
+        appId = "2620-" + Math.floor(100000 + Math.random()*900000);
+        document.getElementById("appId").value = appId;
+    })
+    .catch(err => {
+        alert("Submission Failure: " + err.message);
+    });
+};
+</script>
+
+</body>
+</html>

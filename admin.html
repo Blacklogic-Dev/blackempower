@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard Framework | Black Empowerment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts & System Icon Assets -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --bg-main: #090909;
+    --bg-surface: #111111;
+    --bg-card: #161616;
+    --bg-input: #1C1C1C;
+    --primary-yellow: #FFD700;
+    --text-primary: #FFFFFF;
+    --text-muted: #A0A0A0;
+    --border-color: rgba(255, 255, 255, 0.06);
+    
+    /* Strict Uniform Status Colors */
+    --clr-submitted: #3498db;
+    --clr-pending: #F59E0B;
+    --clr-payment: #E67E22;
+    --clr-document: #9B59B6;
+    --clr-approved: #10B981;
+    --clr-rejected: #EF4444;
+    
+    --radius-lg: 16px;
+    --radius-md: 8px;
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 24px;
+}
+
+/* AUTH LAYER SCREEN WINDOW */
+.login-screen {
+    max-width: 400px;
+    margin: 80px auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.login-screen h2 {
+    color: var(--primary-yellow);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.login-screen p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+/* APP HUB DASHBOARD FRAME */
+.dashboard-layout {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    gap: 16px;
+}
+
+.dashboard-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-yellow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+/* CORE UI CONTROLS */
+input, select {
+    width: 100%;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.08);
+}
+
+button {
+    background: var(--primary-yellow);
+    color: #000000;
+    border: none;
+    padding: 14px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+button:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* APP DATA REGISTRY DECK GRID */
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 24px;
+}
+
+@media (max-width: 480px) {
+    .applications-grid {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.card-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ENTERPRISE BADGE ENGINE */
+.status-pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    display: inline-block;
+}
+
+.submitted { background: rgba(52, 152, 219, 0.12); color: var(--clr-submitted); border: 1px solid rgba(52, 152, 219, 0.2); }
+.pending-review { background: rgba(245, 158, 11, 0.12); color: var(--clr-pending); border: 1px solid rgba(245, 158, 11, 0.2); }
+.payment-awaiting { background: rgba(230, 126, 34, 0.12); color: var(--clr-payment); border: 1px solid rgba(230, 126, 34, 0.2); }
+.awaiting-document { background: rgba(155, 89, 182, 0.12); color: var(--clr-document); border: 1px solid rgba(155, 89, 182, 0.2); }
+.approved { background: rgba(16, 185, 129, 0.12); color: var(--clr-approved); border: 1px solid rgba(16, 185, 129, 0.2); }
+.rejected { background: rgba(239, 68, 68, 0.12); color: var(--clr-rejected); border: 1px solid rgba(239, 68, 68, 0.2); }
+
+/* CONTENT MODULE CATEGORIES */
+.data-group {
+    border-top: 1px solid var(--border-color);
+    padding: 14px 0;
+}
+
+.group-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-yellow);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.data-row {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 4px;
+    color: rgba(255,255,255,0.9);
+}
+
+.data-row span {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* COURSE CHOICE MAP BLOCKS */
+.choice-line {
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    margin-bottom: 6px;
+}
+.choice-line:last-child { margin-bottom: 0; }
+.choice-line b { color: var(--text-muted); font-size: 0.75rem; display: block; text-transform: uppercase;}
+
+/* CONTROL ACTIONS MODIFIER BLOCK */
+.action-tray {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+}
+
+.action-tray select {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+}
+
+.action-tray button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/* NOTIFICATION SYSTEM */
+.toast-notice {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #10B981;
+    color: #000000;
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: none;
+    animation: slideUp 0.3s ease;
+    z-index: 1000;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN HUB CARD -->
+<div id="loginBox" class="login-screen">
+    <h2>Admin Gateway</h2>
+    <p>Sign in to access student registrations</p>
+    <div style="text-align: left; position: relative;">
+        <input type="password" id="adminCode" placeholder="Enter Secure Core Admin Token Code">
+        <button onclick="login()" style="width: 100%; margin-top: 16px;">Authenticate Core</button>
+    </div>
+</div>
+
+<!-- CONTAINER SYSTEM HUB -->
+<div id="dashboard" class="dashboard-layout" style="display:none;">
+
+    <header class="dashboard-header">
+        <div>
+            <h2><i class="fa-solid fa-gauge-high"></i> Administrative Control Deck</h2>
+            <p>Real-time applicant database processing portal</p>
+        </div>
+        <button class="btn-secondary" onclick="loadData()"><i class="fa-solid fa-rotate"></i> Sync Matrix</button>
+    </header>
+
+    <!-- DATA REGISTRY CARD DISPLAY MOUNT -->
+    <div id="container" class="applications-grid"></div>
+
+</div>
+
+<!-- COMPONENT TOAST BLOCK -->
+<div id="toast" class="toast-notice"></div>
+
+<!-- FIREBASE FRAMEWORK APPLICATION -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBM3DjvJkL0Z4bU_GSdo1Li8yoGbF42rOU",
+  authDomain: "blackempowerment-17345.firebaseapp.com",
+  databaseURL: "https://blackempowerment-17345-default-rtdb.firebaseio.com",
+  projectId: "blackempowerment-17345",
+  storageBucket: "blackempowerment-17345.appspot.com",
+  messagingSenderId: "511479419424",
+  appId: "1:511479419424:web:960eed84c6bb2c24c9a245"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+let container = document.getElementById("container");
+let toast = document.getElementById("toast");
+
+function triggerToast(message) {
+    toast.innerText = message;
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 3500);
+}
+
+/* GATEWAY VALIDATION AUTHENTICATION */
+window.login = function(){
+  const code = document.getElementById("adminCode").value.trim();
+
+  if(code === "KX1011" || code === "KX0011"){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    loadData();
+  } else {
+    alert("Authorization Denied: Access key combination is invalid.");
+  }
+};
+
+/* DATABASE RUNTIME PIPELINE SYNC */
+window.loadData = function(){
+    const dbRef = ref(db,"applications");
+
+    onValue(dbRef,(snapshot)=>{
+        container.innerHTML="";
+        
+        if(!snapshot.exists()){
+            container.innerHTML = "<p style='color: var(--text-muted); grid-column: span 3; text-align:center; padding: 40px;'>No active applications found in the system registry.</p>";
+            return;
+        }
+
+        snapshot.forEach(child => {
+            let d = child.val();
+
+            /* AUTO AUTOMATED PROGRESSION STAGE HOOK */
+            if(d.status === "submitted" && d.applicationId){
+              setTimeout(()=>{
+                update(ref(db,"applications/"+d.applicationId),{
+                  status:"pending-review"
+                });
+              },10000);
+            }
+
+            // Normalization of deep missing fields fallback states
+            let name = d.personal?.name || "N/A";
+            let surname = d.personal?.surname || "";
+            let idNum = d.personal?.idNumber || "N/A";
+            let phone = d.personal?.phone || "N/A";
+            let email = d.personal?.email || "N/A";
+            let address = d.personal?.address || "N/A";
+            
+            let grade = d.education?.grade || "N/A";
+            let school = d.education?.school || "N/A";
+            
+            let kinName = d.nextOfKin?.name || "N/A";
+            let kinRel = d.nextOfKin?.relation || "N/A";
+
+            // Card Output Construction
+            container.innerHTML += `
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <div>
+                                <div class="card-title">${name} ${surname}</div>
+                                <div class="card-sub">ID Token: ${d.applicationId || "Missing"}</div>
+                            </div>
+                            <span class="status-pill ${d.status}">
+                                ${d.status ? d.status.replace('-', ' ') : 'unknown'}
+                            </span>
+                        </div>
+
+                        <!-- CATEGORY 1: PERSONAL PROFILE -->
+                        <div class="data-group">
+                            <div class="group-title"><i class="fa-solid fa-user"></i> Personal Dossier</div>
+                            <div class="data-row"><span>ID Number:</span> ${idNum}</div>
+                            <div class="data-row"><span>Phone:</span> ${phone}</div>
+                            <div class="data-row"><span>Email:</span> ${email}</div>
+                            <div class="data-row"><span>Residence:</span> ${address}</div>
+                        </div>
+
+                        <!-- CATEGORY 2: ACADEMIC TRANSCRIPT -->
+                        <div class="data-group">
+                            <div class="group-title"><i class="fa-solid fa-graduation-cap"></i> Education Background</div>
+                            <div class="data-row"><span>Metrics:</span> Grade ${grade}</div>
+                            <div class="data-row"><span>Institution:</span> ${school}</div>
+                        </div>
+
+                        <!-- CATEGORY 3: EMERGENCY RECORD -->
+                        <div class="data-group">
+                            <div class="group-title"><i class="fa-solid fa-shield-heart"></i> Next of Kin Contact</div>
+                            <div class="data-row"><span>Name:</span> ${kinName} (${kinRel})</div>
+                        </div>
+
+                        <!-- CATEGORY 4: PREFERENCES MATRIX -->
+                        <div class="data-group">
+                            <div class="group-title"><i class="fa-solid fa-list-ol"></i> Target Academic Selections</div>
+                            <div class="choice-line"><b>Choice 01</b> ${d.choices?.[0]?.course || "N/A"} <br> <span style="color:var(--text-muted); font-size:0.8rem;">${d.choices?.[0]?.institution || "N/A"}</span></div>
+                            <div class="choice-line"><b>Choice 02</b> ${d.choices?.[1]?.course || "N/A"} <br> <span style="color:var(--text-muted); font-size:0.8rem;">${d.choices?.[1]?.institution || "N/A"}</span></div>
+                            <div class="choice-line"><b>Choice 03</b> ${d.choices?.[2]?.course || "N/A"} <br> <span style="color:var(--text-muted); font-size:0.8rem;">${d.choices?.[2]?.institution || "N/A"}</span></div>
+                        </div>
+                    </div>
+
+                    <!-- OVERRIDE TRAY MECHANIC -->
+                    <div class="action-tray">
+                        <select id="st-${d.applicationId}">
+                            <option value="submitted" ${d.status === 'submitted' ? 'selected' : ''}>Submitted</option>
+                            <option value="pending-review" ${d.status === 'pending-review' ? 'selected' : ''}>Pending Review</option>
+                            <option value="payment-awaiting" ${d.status === 'payment-awaiting' ? 'selected' : ''}>Payment Awaiting</option>
+                            <option value="awaiting-document" ${d.status === 'awaiting-document' ? 'selected' : ''}>Awaiting Document</option>
+                            <option value="approved" ${d.status === 'approved' ? 'selected' : ''}>Approved</option>
+                            <option value="rejected" ${d.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                        </select>
+                        <button onclick="updateStatus('${d.applicationId}')">
+                            <i class="fa-solid fa-floppy-disk"></i> Commit
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    });
+};
+
+/* RECORD STATE OVERRIDE MUTATION ENGINE */
+window.updateStatus = function(id){
+    let newStatus = document.getElementById("st-"+id).value;
+
+    update(ref(db,"applications/"+id),{
+      status: newStatus
+    }).then(() => {
+        triggerToast(`Token ${id} updated to ${newStatus.replace('-', ' ')} successfully.`);
+    }).catch(err => {
+        alert("State Error: Mutation update sequence failed: " + err.message);
+    });
+};
+</script>
+
+</body>
+</html>
